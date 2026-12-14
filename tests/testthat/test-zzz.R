@@ -22,13 +22,13 @@ test_that("Python dependency pin parses as a direct reference to the upstream ad
   sha <- substr(reference, sha_start[[1L]] + 1L, nchar(reference))
 
   expect_identical(repository, "https://github.com/hms-dbmi/pic-sure-python-adapter-hpds.git")
-  expect_identical(sha, "3240ed4e792d005ff6db1752a3420b8fbeb4b7b0")
+  expect_identical(sha, "c1e2cf00ac7119cc573d313e966b1624a2cd5d04")
 })
 
 test_that(".picsure_pinned_sha reads the commit off the dependency spec", {
   expect_identical(
     picsure:::.picsure_pinned_sha(),
-    "3240ed4e792d005ff6db1752a3420b8fbeb4b7b0"
+    "c1e2cf00ac7119cc573d313e966b1624a2cd5d04"
   )
   expect_identical(
     picsure:::.picsure_pinned_sha("picsure @ git+https://example.test/x.git@0123456789abcdef0123456789abcdef01234567"),
@@ -57,16 +57,16 @@ test_that(".picsure_build_sha returns NA for a version carrying no commit", {
 
 test_that("a hatch-vcs version built from the pinned commit is recognized as a match", {
   pinned <- picsure:::.picsure_pinned_sha()
-  built <- picsure:::.picsure_build_sha("4.0.10.dev1+g3240ed4e7")
+  built <- picsure:::.picsure_build_sha("5.0.0rc2.dev1+gc1e2cf00a")
 
   expect_true(startsWith(pinned, built))
   expect_false(startsWith(pinned, picsure:::.picsure_build_sha("2.0.1.dev11+ga023f367")))
 })
 
 test_that(".PICSURE_PY_TAG names the release tag at the pinned commit", {
-  expect_identical(picsure:::.PICSURE_PY_TAG, "v4.0.9")
+  expect_identical(picsure:::.PICSURE_PY_TAG, "v5.0.0rc1")
   expect_identical(
-    picsure:::.picsure_pin_verdict("4.0.9", picsure:::.picsure_pinned_sha(), picsure:::.PICSURE_PY_TAG),
+    picsure:::.picsure_pin_verdict("5.0.0rc1", picsure:::.picsure_pinned_sha(), picsure:::.PICSURE_PY_TAG),
     "match"
   )
 })

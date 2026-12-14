@@ -66,6 +66,7 @@ server requirement.
 
 | R adapter | Pins Python | Minimum PIC-SURE | Last PIC-SURE tested |
 | --- | --- | --- | --- |
+| 5.0.0 | 5.0.0rc1 | 6.0.0 | Not recorded |
 | 4.0.9 | 4.0.9 | 5.0.0 | Not recorded |
 | 4.0.0 | 4.0.0 | 5.0.0 | Not recorded |
 | 3.0.0 | 3.0.0 | 4.1.0, and 4.1.x only | 4.1.x |
