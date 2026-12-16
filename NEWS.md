@@ -1,4 +1,26 @@
-# picsure 2.0.0.9000
+# picsure 5.0.0
+
+- The pinned Python adapter moves to its v5.0.0rc1 release candidate
+  (`c1e2cf0`). `.PICSURE_PY_TAG` records `v5.0.0rc1`, so a build reporting
+  `5.0.0rc1` passes the pin check.
+
+- **Breaking:** the pinned Python build needs PIC-SURE 6.0.0 or later. Stay on
+  picsure 4.0.9 until the deployment you connect to runs 6.0.0.
+
+- **Breaking:** most errors raised from an HTTP 4xx answer now quote the
+  server's own message and name its error type, instead of the first 200
+  characters of the raw response. The condition classes are unchanged, but
+  code that matched on the old message text needs updating.
+
+- `runQuery(type = "participant")`, `runQuery(type = "timestamp")` and
+  `exportAsPFB()` now wait and download again when the server says a result is
+  not ready yet (HTTP 409) or another request for the same query is still
+  running (HTTP 503), inside the `connect(timeout = ...)` budget.
+
+- `loadQueryByID()` and `runQueryByID()` keep the sample flag of a sample
+  dataset saved in the PIC-SURE web UI, so it runs as a sample again instead
+  of exporting the whole dataset. `buildQuery()` has no sample argument and
+  `saveQueryByName()` has no result type argument in this release.
 
 - The pinned Python adapter moves to its v4.0.9 release (`3240ed4`).
   `.PICSURE_PY_TAG` records `v4.0.9`, so a build reporting `4.0.9` passes the
